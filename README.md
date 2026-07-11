@@ -4,6 +4,13 @@
 
 O projeto busca a tensão de jogos de perseguição e fuga, mas usa cenário, personagem, narrativa, arte procedural e sistemas próprios. Todo o visual inicial é criado com geometrias low-poly e materiais do Three.js; não há modelos, texturas, músicas ou sons copiados de outros jogos.
 
+## Links oficiais
+
+- **Jogar:** [night-house-game.vercel.app](https://night-house-game.vercel.app)
+- **Código-fonte:** [github.com/hamadvitor0-cell/night-house-game](https://github.com/hamadvitor0-cell/night-house-game)
+- **Branch de produção:** `main`
+- **Deploy:** Vercel Production, com atualização automática a cada push em `main`
+
 ## Estado do projeto
 
 - Jogo 3D completo em uma página, sem React ou frameworks de interface.
@@ -141,7 +148,7 @@ npx vercel
 npx vercel --prod
 ```
 
-Ao conectar este repositório pelo painel da Vercel, pushes em `main` geram deployments de produção e outras branches geram previews. Nenhuma variável de ambiente é necessária nesta versão. Para conectar outro projeto, remova apenas a pasta local ignorada `.vercel/` e execute `npx vercel link` novamente.
+Este repositório já está conectado ao projeto `night-house-game` na Vercel. Pushes em `main` geram deployments de produção e outras branches podem gerar previews. Nenhuma variável de ambiente da aplicação é necessária nesta versão. Para conectar outro projeto, remova apenas a pasta local ignorada `.vercel/` e execute `npx vercel link` novamente.
 
 Para trocar domínio, abra **Project Settings → Domains** na Vercel, adicione o domínio e siga os registros DNS mostrados. Não fixe o domínio no código: os assets usam caminhos compatíveis com Vite/Vercel.
 
