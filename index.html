@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070909" />
+    <meta name="description" content="Night House, um jogo de terror 3D low-poly no navegador." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Night House</title>
+  </head>
+  <body>
+    <main id="game-shell" aria-label="Night House">
+      <canvas id="game-canvas" aria-label="Cena 3D do jogo"></canvas>
+
+      <div id="vhs-overlay" aria-hidden="true">
+        <div class="vhs-scanlines"></div>
+        <div class="vhs-noise"></div>
+        <div class="vhs-tracking"></div>
+        <div class="vhs-vignette"></div>
+        <div class="rec-indicator"><span></span> REC</div>
+        <div id="vhs-datetime">OCT 14 1994<br />02:17:43 AM</div>
+      </div>
+
+      <section id="hud" class="is-hidden" aria-live="polite">
+        <div id="objective-strip">
+          <span class="eyebrow">TAREFA ATUAL</span>
+          <strong id="current-objective">Encontre uma saída</strong>
+        </div>
+        <div id="status-cluster">
+          <div id="flashlight-status" title="Bateria da lanterna">
+            <span class="status-icon">⌁</span>
+            <div class="meter"><i id="battery-fill"></i></div>
+          </div>
+          <div id="chase-status"><span></span> PERIGO</div>
+        </div>
+        <div id="interaction-prompt"></div>
+        <div id="crosshair"><i></i><i></i><i></i><i></i></div>
+        <div id="notification-stack"></div>
+        <ol id="inventory" aria-label="Inventário"></ol>
+        <aside id="objectives-panel" class="panel is-hidden">
+          <span class="eyebrow">PLANO DE FUGA</span>
+          <h2>Objetivos</h2>
+          <ol id="objectives-list"></ol>
+          <div id="optional-progress"></div>
+        </aside>
+        <div id="hide-veil" class="is-hidden"><span>Pressione E para sair</span></div>
+      </section>
+
+      <section id="main-menu" class="screen menu-screen is-active">
+        <div class="menu-atmosphere" aria-hidden="true"></div>
+        <div class="title-lockup">
+          <span class="kicker">UMA FITA PERDIDA</span>
+          <h1>NIGHT<br /><em>HOUSE</em></h1>
+          <p class="subtitle">Eles escutam cada passo.</p>
+        </div>
+        <nav class="menu-actions" aria-label="Menu principal">
+          <button id="new-game-btn" class="menu-button primary">Novo jogo</button>
+          <button id="continue-btn" class="menu-button" disabled>Continuar</button>
+          <button id="settings-btn" class="menu-button">Configurações</button>
+          <button id="credits-btn" class="menu-button">Créditos</button>
+        </nav>
+        <div class="difficulty-picker">
+          <span>Dificuldade</span>
+          <div role="group" aria-label="Dificuldade">
+            <button data-difficulty="easy">Fácil</button>
+            <button data-difficulty="normal" class="selected">Normal</button>
+            <button data-difficulty="hard">Difícil</button>
+          </div>
+        </div>
+        <p class="menu-hint">FONES DE OUVIDO RECOMENDADOS <span>•</span> CLIQUE PARA CAPTURAR O MOUSE</p>
+      </section>
+
+      <section id="pause-menu" class="screen modal-screen is-hidden">
+        <div class="modal-card">
+          <span class="kicker">TRANSMISSÃO PAUSADA</span>
+          <h2>Pausa</h2>
+          <button id="resume-btn" class="menu-button primary">Continuar</button>
+          <button id="pause-settings-btn" class="menu-button">Configurações</button>
+          <button id="restart-btn" class="menu-button">Reiniciar noite</button>
+          <button id="quit-btn" class="menu-button danger">Voltar ao menu</button>
+        </div>
+      </section>
+
+      <section id="settings-menu" class="screen modal-screen is-hidden">
+        <form id="settings-form" class="modal-card settings-card">
+          <span class="kicker">AJUSTE DE SINAL</span>
+          <h2>Configurações</h2>
+          <label>Volume geral <output id="master-volume-output">70</output><input name="masterVolume" type="range" min="0" max="1" step="0.05" /></label>
+          <label>Efeitos <output id="sfx-volume-output">80</output><input name="sfxVolume" type="range" min="0" max="1" step="0.05" /></label>
+          <label>Música <output id="music-volume-output">45</output><input name="musicVolume" type="range" min="0" max="1" step="0.05" /></label>
+          <label>Sensibilidade <output id="sensitivity-output">50</output><input name="sensitivity" type="range" min="0.0008" max="0.004" step="0.0001" /></label>
+          <label>Intensidade VHS <output id="vhs-output">65</output><input name="vhsIntensity" type="range" min="0" max="1" step="0.05" /></label>
+          <label>Qualidade gráfica <select name="quality"><option value="low">Baixa</option><option value="medium">Média</option><option value="high">Alta</option></select></label>
+          <label class="toggle-row"><input name="shadows" type="checkbox" /> Sombras</label>
+          <label class="toggle-row"><input name="headBob" type="checkbox" /> Balanço da câmera</label>
+          <div class="modal-actions">
+            <button id="fullscreen-btn" type="button" class="menu-button">Tela cheia</button>
+            <button id="settings-back-btn" type="button" class="menu-button primary">Aplicar e voltar</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="credits-screen" class="screen modal-screen is-hidden">
+        <div class="modal-card prose-card">
+          <span class="kicker">ARQUIVO NH-1994</span>
+          <h2>Créditos</h2>
+          <p>Conceito e direção: projeto original Night House.</p>
+          <p>Construído com Three.js, Web Audio API e geometrias procedurais. Nenhum modelo, textura ou personagem de outros jogos foi utilizado.</p>
+          <button id="credits-back-btn" class="menu-button primary">Voltar</button>
+        </div>
+      </section>
+
+      <section id="game-over-screen" class="screen ending-screen is-hidden">
+        <div><span class="kicker">FIM DA GRAVAÇÃO</span><h2>Você foi encontrado</h2><p>O silêncio chegou tarde demais.</p><button id="game-over-retry-btn" class="menu-button primary">Tentar novamente</button><button id="game-over-menu-btn" class="menu-button">Menu principal</button></div>
+      </section>
+
+      <section id="victory-screen" class="screen ending-screen victory is-hidden">
+        <div><span class="kicker">SINAL RECUPERADO</span><h2>Você escapou</h2><p id="victory-summary"></p><p id="best-time"></p><button id="victory-retry-btn" class="menu-button primary">Jogar novamente</button><button id="victory-menu-btn" class="menu-button">Menu principal</button></div>
+      </section>
+
+      <section id="loading-screen" class="screen loading-screen is-hidden">
+        <div class="loader-mark"></div><span>REBOBINANDO FITA</span><div class="loading-track"><i id="loading-progress"></i></div>
+      </section>
+
+      <div id="rotate-notice">Night House foi projetado para computadores com teclado e mouse.</div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
